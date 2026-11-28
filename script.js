@@ -801,7 +801,10 @@
 
   function buildScheduleRows(table) {
     var body = qs('[data-schedule-body]', table);
-    if (!body || body.children.length) return;
+    if (!body || !SCHEDULE_DATA.length) return;
+    /* HTML-дегі жолдар — кэштегі ескі JS үшін сақтандыру.
+       Жаңа JS оларды деректен қайта жасайды (дерек өзгерсе, кесте де өзгереді). */
+    body.textContent = '';
     SCHEDULE_DATA.forEach(function (lesson, index) {
       var row = doc.createElement('tr');
       var number = doc.createElement('td');
