@@ -98,8 +98,10 @@
       if (!link || link.target || link.hasAttribute('download')) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       var href = link.getAttribute('href');
-      if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:)/i.test(href)) return;
-      if (!/\.html($|[?#])/i.test(href)) return;
+      if (!href || /^(#|https?:|mailto:|tel:|data:|javascript:)/i.test(href)) return;
+      /* .html бар да, жоқ та ішкі адрестерге ауысу анимациясы істейді.
+         Сурет/CSS/JS сияқты ресурс сілтемелері өткізілмейді. */
+      if (/\.(?:css|js|json|xml|txt|pdf|jpe?g|png|gif|svg|webp|ico|woff2?|ttf|mp4)($|[?#])/i.test(href)) return;
       var url = safeUrl(link.href);
       if (!url) return;
       event.preventDefault();
@@ -784,12 +786,45 @@
   }
 
   /* ============================================================
-     15. SCHEDULE (mobile day view + today)
+     15. SCHEDULE (деректен қатарлар жасау + мобильді күн + бүгін)
      ============================================================ */
+  /* 7 сабақ × 5 күн. Өзгерту үшін осы тізімді ғана редакторлаңыз. */
+  var SCHEDULE_DATA = [
+    { time: '8:00-8:40',   days: ['Сын сағ', 'Хим',     'ДЖТ',   'Шт',      'Физ'] },
+    { time: '8:45-9:25',   days: ['Шт',      'Қаз/т',   'Хим',   'Био',     'Инф'] },
+    { time: '9:35-10:15',  days: ['Геог',    'Геог',    'Алг',   'ДШ',      'Қаз/әд'] },
+    { time: '10:25-11:05', days: ['Қаз/әд',  'Физ',     'Шт',    'К/еңб',   'От'] },
+    { time: '11:15-11:55', days: ['Алг',     'Геом',    'Заң',   'Геом',    'Алг'] },
+    { time: '12:00-12:40', days: ['От',      'Био',     'Қаз/әд','Қаз/т',   'Қ/тар'] },
+    { time: '12:45-13:25', days: ['ДШ',      'Қ/тар',   'Құқ',   'От',      'ДШ'] }
+  ];
+
+  function buildScheduleRows(table) {
+    var body = qs('[data-schedule-body]', table);
+    if (!body || body.children.length) return;
+    SCHEDULE_DATA.forEach(function (lesson, index) {
+      var row = doc.createElement('tr');
+      var number = doc.createElement('td');
+      number.textContent = String(index + 1);
+      var time = doc.createElement('td');
+      time.className = 'time';
+      time.textContent = lesson.time;
+      row.appendChild(number);
+      row.appendChild(time);
+      lesson.days.forEach(function (subject) {
+        var cell = doc.createElement('td');
+        cell.textContent = subject;
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+    });
+  }
+
   function initSchedule() {
     var table = qs('#scheduleTable');
     var mobile = qs('[data-schedule-mobile]');
     if (!table) return;
+    buildScheduleRows(table);
     var heads = Array.prototype.slice.call(table.querySelectorAll('thead th'));
     var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
     var dayHeads = heads.slice(2);
