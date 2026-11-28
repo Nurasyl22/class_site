@@ -314,13 +314,13 @@
   }
 
   /* ============================================================
-     09. ORBIT DOTS (25 оқушы)
+     09. ORBIT DOTS (23 оқушы)
      ============================================================ */
   function buildOrbit(container, radiusBase, radiusStep) {
     if (!container || container.dataset.orbitReady === 'true') return;
     container.dataset.orbitReady = 'true';
-    for (var i = 0; i < 25; i++) {
-      var angle = (i / 25) * Math.PI * 2;
+    for (var i = 0; i < 23; i++) {
+      var angle = (i / 23) * Math.PI * 2;
       var radius = radiusBase + (i % 3) * radiusStep;
       var dot = doc.createElement('span');
       dot.className = 'orbit-dot';
@@ -1335,11 +1335,11 @@
     } };
   }
 
-  /* 05 — оқушылар: 25 түйіннен тұратын тор */
+  /* 05 — оқушылар: 23 түйіннен тұратын тор */
   function buildStudentsScene(THREE, scene, group, glow) {
     var core = new THREE.Group(); group.add(core);
     var nodes = [], pos = [];
-    for (var i = 0; i < 25; i++) {
+    for (var i = 0; i < 23; i++) {
       var y = 1 - (i / 24) * 2;
       var r = Math.sqrt(Math.max(0, 1 - y * y));
       var th = i * Math.PI * (3 - Math.sqrt(5));
