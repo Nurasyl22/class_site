@@ -672,4 +672,30 @@ body.modal-open{overflow:hidden}
   .lightbox-shell{background:#fff;box-shadow:0 20px 60px rgba(31,45,77,.25)}
 }
 
+/* ===== Мобильді ыңғайлылық (2026-11-29) ===== */
+/* GSAP бар болса манифест сөздері 0.14 мөлдірлікте қалады —
+   кіші экранда скролл-анимация істемейді, сондықтан бәрін жарықтандырамыз. */
+@media screen and (max-width:980px){
+  .has-gsap .manifesto-text .word{opacity:1}
+}
+@media screen and (max-width:760px){
+  /* Айналдырғанда мәтінheader арқылы көріп кетпес үшін */
+  .site-header,.site-header.is-scrolled{background:#fff}
+  /* Оқуға ыңғайлы ең кіші қарп */
+  .eyebrow,.brand-text small,.hero-kicker,.stat span,.fact span,.number-label,
+  .person p,.news-meta,.filter-count,.footer-meta,.am-item span,.am-note,
+  .media-frame .media-tag,.manifesto-foot,.explore-index,.explore-link,
+  .timeline-date,.lightbox-album,.lightbox-count{font-size:11px}
+  /* Фото үстіндегі қара градиентте ақ жазу оқылады */
+  .photo-caption{font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  /* Саусақпен басуға ыңғайлы түймелер (кемінде 44px) */
+  .chip,.day-tab{min-height:44px;padding:10px 16px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+  .footer-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+  .search-clear{width:40px;height:40px;font-size:18px}
+  .search-field input{font-size:16px}
+  .lightbox-close,.lightbox-btn{width:44px;height:44px}
+  .to-top{width:44px;height:44px;right:12px;bottom:12px}
+  .filter-bar{gap:10px}
+}
+
 
