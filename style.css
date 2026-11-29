@@ -538,8 +538,8 @@ body.lightbox-open{overflow:hidden}
   .filter-chips{width:100%}
   .search-field{max-width:none;width:100%}
   .filter-count{text-align:right}
-  .schedule{display:none}
-  .schedule-mobile{display:block}
+  body.page-schedule .schedule{display:none}
+  body.page-schedule .schedule-mobile{display:block}
   .table-wrap.only-desktop{display:none}
   .timeline{padding-left:28px}
   .timeline-item::before{left:-25px}
@@ -603,9 +603,17 @@ body.lightbox-open{overflow:hidden}
 .am-item span{display:block;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
 .am-item strong{display:block;margin-top:6px;font-size:13px;color:var(--text)}
 .am-text{color:var(--muted);font-size:14px;line-height:1.85}
-.am-note{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted-2)}
 body.modal-open{overflow:hidden}
 @media (max-width:640px){.am-grid{grid-template-columns:1fr}}
+
+/* ===== Оқушы профилі: шаршы сурет ===== */
+.schedule tbody tr.is-student{cursor:pointer}
+.schedule tbody tr.is-student:focus-visible{outline:2px solid var(--indigo);outline-offset:-2px}
+.student-name{display:flex;align-items:center;gap:12px}
+.student-avatar{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--surface);border:1px solid var(--line)}
+.sm-head{display:flex;align-items:center;gap:18px;margin-bottom:2px}
+.sm-avatar{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:0 0 auto;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:640px){.sm-avatar{width:76px;height:76px;border-radius:12px}.student-avatar{width:32px;height:32px}}
 
 @media print{
   body{background:#fff;color:#000}
@@ -683,7 +691,7 @@ body.modal-open{overflow:hidden}
   .site-header,.site-header.is-scrolled{background:#fff}
   /* Оқуға ыңғайлы ең кіші қарп */
   .eyebrow,.brand-text small,.hero-kicker,.stat span,.fact span,.number-label,
-  .person p,.news-meta,.filter-count,.footer-meta,.am-item span,.am-note,
+  .person p,.news-meta,.filter-count,.footer-meta,.am-item span,
   .media-frame .media-tag,.manifesto-foot,.explore-index,.explore-link,
   .timeline-date,.lightbox-album,.lightbox-count{font-size:11px}
   /* Фото үстіндегі қара градиентте ақ жазу оқылады */

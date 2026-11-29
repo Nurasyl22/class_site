@@ -531,7 +531,6 @@
           '<div class="am-item"><span>Санат</span><strong data-field="cat"></strong></div>' +
         '</div>' +
         '<p class="am-text"></p>' +
-        '<p class="am-note">Бұл мәліметтер үлгі. Өз сыныбыңыздың нақты деректерімен ауыстырыңыз.</p>' +
       '</div>';
     doc.body.appendChild(box);
 
@@ -623,7 +622,7 @@
         '<div class="lightbox-meta">' +
           '<span class="lightbox-album"></span>' +
           '<h3></h3>' +
-          '<p>Сынып өмірінен естелік. Суреттер — үлгі мазмұн.</p>' +
+          '<p>Сынып өмірінен естелік.</p>' +
           '<span class="lightbox-count"></span>' +
         '</div>' +
         '<div class="lightbox-nav">' +
@@ -744,6 +743,185 @@
     on(input, 'input', update);
     if (clear) on(clear, 'click', function () { input.value = ''; update(); input.focus(); });
     update();
+  }
+
+  /* ============================================================
+     13b. ОҚУШЫ МІНЕЗДЕМЕСІ (профиль + шаршы сурет)
+     ============================================================ */
+  /* Тізім students.html кестесіндегі есімдерге сәйкеседі. */
+  var STUDENT_PROFILES = [
+    { name: 'Абдраким Диля Қамбарқызы', role: 'Сынып старостасы', traits: 'Ұйымшыл, жауапты, тиянақты', hobby: 'Кітап оқу, пікірталас', motto: 'Кішкене қадам — үлкен өзгеріс', bio: 'Сыныптың күнделікті ісін ұйымдастырып жүреді. Сабақтан кейін кітап клубына барады, тарихқа қызығады.' },
+    { name: 'Жарылғасова Ақтоты', role: 'Спортшы', traits: 'Жігерлі, батыл, командашыл', hobby: 'Волейбол, жүгіру', motto: 'Шаршасаң да, тоқтама', bio: 'Мектептің волейбол командасында ойнайды. Таңертең жүгіріп, күнін сергек бастайды.' },
+    { name: 'Махмудгереева Эльмира Маратовна', role: 'Суретші', traits: 'Шығармашыл, байқампаз, ұстамды', hobby: 'Сурет салу, графика', motto: 'Түстер сөзден де көп айтады', bio: 'Мектеп газетіне иллюстрация салады. Бос уақытында қала көріністерінің эскизін жасағанды ұнатады.' },
+    { name: 'Нұргелді Бақдәулет Бауржанұлы', role: 'Математик', traits: 'Логикалық, салмақты, көмекке дайын', hobby: 'Шахмат, күрделі есептер', motto: 'Есептің шешімі әрқашан бар', bio: 'Облыстық олимпиадаға дайындалып жүр. Достарына күрделі есептерді түсіндіреді.' },
+    { name: 'Пилтан Исмаил Рашидұлы', role: 'Робототехник', traits: 'Техникаға құмар, ұқыпты, табанды', hobby: 'Робот құрастыру, код жазу', motto: 'Бәрін өз қолыңмен жаса', bio: 'Мектептің робототехника үйірмесінде Arduino-мен жұмыс істейді. Кіші сыныптарға бағдарламалауды үйретеді.' },
+    { name: 'Темірхан Ақниет Мухтарқызы', role: 'Әнші', traits: 'Әуезді, ашық, сезімтал', hobby: 'Ән айту, домбыра', motto: 'Ән — жүректің тілі', bio: 'Мектеп хорының солисті. Аудандық ән байқауында жүлделі орын алған.' },
+    { name: 'Тойлыбай Інкар Сундетқызы', role: 'Биші', traits: 'Серпінді, белсенді, көңілді', hobby: 'Би, заманауи хореография', motto: 'Қозғалыс — өмір', bio: 'Сынып кештерінің сценарийін жазып, би қояды. Мектеп би ансамблінің мүшесі.' },
+    { name: 'Ускин Нұрсәт Ерболұлы', role: 'Футболшы', traits: 'Жылдам, батыл, әділ', hobby: 'Футбол, велосипед', motto: 'Команда жеңсе — бәрі жеңеді', bio: 'Мектеп құрамасының қорғаушысы. Жаттығудан кейін кіші сынып оқушыларымен доп ойнайды.' },
+    { name: 'Фахреддинқызы Сымбат', role: 'Ақын', traits: 'Ойшыл, байқампаз, нәзік', hobby: 'Поэзия, эссе жазу', motto: 'Сөз — ең мықты қару', bio: 'Мектеп әдеби клубына қатысады. Бірнеше өлеңі қабырға газетінде жарияланған.' },
+    { name: 'Шамурат Абдумади Әділбайұлы', role: 'Дебат клубының мүшесі', traits: 'Шешен, сенімді, ұйымшыл', hobby: 'Дебат, тарих', motto: 'Дәлелсіз сөз — желге ұшқан сөз', bio: 'Пікірталас турнирінде сынып намысын қорғайды. Сынып жиналысында шешім қабылдауға көмектеседі.' },
+    { name: 'Әмин Кәусәр Ерболқызы', role: 'Биолог', traits: 'Мейірімді, мұқият, сабырлы', hobby: 'Биология, алғашқы көмек', motto: 'Білім — ең жақсы дәрі', bio: 'Биологиядан қосымша оқиды. Сыныпта біреу жарақат алса, бірінші болып көмектеседі.' },
+    { name: 'Сәрсенбай Талшын Абатқызы', role: 'Эко-жоба жетекшісі', traits: 'Жауапты, табиғатсүйгіш, практик', hobby: 'Өсімдіктер, тазалық акциялары', motto: 'Табиғатқа қамқор бол', bio: 'Мектеп ауласын көгалдандыру жобасын бастаған. Сыныппен бірге ағаш отырғызуға қатысқан.' },
+    { name: 'Бүркіталықызы Ақбаян', role: 'Домбырашы', traits: 'Шынайы, ұстамды, ізденімпаз', hobby: 'Домбыра, халық әні', motto: 'Күй — тарихтың үні', bio: 'Домбыра үйірмесінде ойнайды. Халық әндерін жинап, сынып кештерінде орындайды.' },
+    { name: 'Оңдасын Сырым Ғалымжанұлы', role: 'Баскетбол капитаны', traits: 'Командашыл, табанды, жауапты', hobby: 'Баскетбол, жүзу', motto: 'Бірге күштіміз', bio: 'Баскетбол командасының капитаны. Жаттығу кестесін құрып, жаңа ойыншыларды үйретеді.' },
+    { name: 'Даурен Мансұр Дауренұлы', role: 'Фотограф', traits: 'Байқампаз, шығармашыл, ұқыпты', hobby: 'Фотосурет, бейне монтаж', motto: 'Сәтті сәтті өткізіп алма', bio: 'Сынып іс-шараларын түсіріп, шағын бейнебаян жасайды. Мектеп фотоальбомына суреттер берген.' },
+    { name: 'Құлжабай Әділет Қайсарұлы', role: 'Кәсіпкерлік клубы', traits: 'Практик, есепшіл, бастамашыл', hobby: 'Стартап идеялары, экономика', motto: 'Идея — іске асса ғана құнды', bio: 'Мектеп жәрмеңкесінде сыныбының дүкенін басқарған. Экономикаға қызығып, кіші жобалар жасайды.' },
+    { name: 'Жарылқасын Көркем Асылбекқызы', role: 'Дизайнер', traits: 'Эстет, ұқыпты, батыл', hobby: 'Сән дизайны, тігу', motto: 'Қарапайымдылық — сұлулық', bio: 'Мектеп театрына костюмдер жасайды. Өз эскиздерінен шағын коллекция жинақтаған.' },
+    { name: 'Ақбөбек Нұрасыл Қуанышбекұлы', role: 'Веб-әзірлеуші', traits: 'Логикалық, өз бетімен үйренетін, көмекші', hobby: 'Веб-әзірлеу, жаңа технологиялар', motto: 'Код — заманауи қалам', bio: 'Осы сынып сайтын жасауға қатысқан. Python мен JavaScript үйреніп жүр, қызыққандарына көмектеседі.' },
+    { name: 'Жантілеу Назерке Айтқалиқызы', role: 'Волонтер', traits: 'Мейірімді, белсенді, жауапты', hobby: 'Волонтерлік, қайырымдылық', motto: 'Жақсылық көбейсе — әлем жылынады', bio: 'Қарттар үйіне барып, кітап оқып береді. Мектептегі қайырымдылық акцияларын ұйымдастырады.' },
+    { name: 'Наурызбай Інжу Анарбекқызы', role: 'Аспаз', traits: 'Жылы, еңбекқор, креативті', hobby: 'Кондитерлік, аспаздық', motto: 'Дәм — көңілдің кілті', bio: 'Мектеп жәрмеңкесінде торттарымен танымал. Аспаздық курсына қатысып, жаңа рецепттер сынап көреді.' },
+    { name: 'Утеген Сандуғаш Куватқызы', role: 'Тілші', traits: 'Ашық, еңбекқор, ізденімпаз', hobby: 'Ағылшын тілі, қазақ әдебиеті', motto: 'Тіл — дос табудың кілті', bio: 'Ағылшын тілінен пікірталас клубына қатысады. Қазақ әдебиетінен қосымша оқиды.' },
+    { name: 'Джумишан Айзере Бауыржанқызы', role: 'Актриса', traits: 'Артистик, батыл, көңілді', hobby: 'Театр, импровизация', motto: 'Сахна — менің әлемім', bio: 'Мектеп театрының жетекші актрисасы. Кейіпкерге киінуді өзі ойлап табады.' },
+    { name: 'Қарасай Аяннұр Жақсыбекқызы', role: 'Медиа-жүргізуші', traits: 'Ізденімпаз, шешен, ұқыпты', hobby: 'Блог, подкаст', motto: 'Жаңалықты бірінші болып айт', bio: 'Мектеп радиосында жаңалықтар жүргізеді. Сынып іс-шараларының хабарландыруын дайындайды.' }
+  ];
+
+  var AVATAR_COLORS = [
+    ['#6c7cff', '#39e0d0'], ['#ff6b9d', '#f6c667'], ['#39e0d0', '#6c7cff'],
+    ['#f6c667', '#ff6b9d'], ['#7d8cff', '#9aa5ff'], ['#2bb3a3', '#6c7cff']
+  ];
+
+  /* Шаршы сурет: градиент + силуэт + бас әріптер. */
+  function studentAvatar(name, index) {
+    var parts = name.split(' ');
+    var initials = (parts[0] || '').charAt(0) + (parts[1] || '').charAt(0);
+    var pair = AVATAR_COLORS[index % AVATAR_COLORS.length];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + pair[0] + '"/><stop offset="1" stop-color="' + pair[1] + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="240" height="240" fill="url(#g)"/>' +
+      '<circle cx="120" cy="92" r="42" fill="#fff" opacity=".3"/>' +
+      '<path d="M38 240c0-45 37-74 82-74s82 29 82 74z" fill="#fff" opacity=".3"/>' +
+      '<text x="120" y="222" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="24" font-weight="700" fill="#fff" opacity=".92">' + initials + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  /* Кесте мен терезе тек осы JSON-нан алынады; файл жоқ болса ішкі тізім сақтандыру. */
+  function loadStudentProfiles(done) {
+    if (!window.fetch || window.location.protocol === 'file:') { done(); return; }
+    window.fetch('../students.json', { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('json'); return res.json(); })
+      .then(function (data) {
+        if (data && Array.isArray(data.students) && data.students.length) STUDENT_PROFILES = data.students;
+        done();
+      })
+      .catch(done);
+  }
+
+  function initStudentProfiles() {
+    loadStudentProfiles(setupStudentProfiles);
+  }
+
+  function setupStudentProfiles() {
+    var table = qs('#studentsTable');
+    if (!table) return;
+    var rows = Array.prototype.slice.call(qsa('tbody tr', table));
+    if (!rows.length || !STUDENT_PROFILES.length) return;
+
+    var box = doc.createElement('div');
+    box.className = 'achievement-modal student-modal';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-hidden', 'true');
+    box.setAttribute('aria-label', 'Оқушы мінездемесі');
+    box.innerHTML =
+      '<div class="am-backdrop"></div>' +
+      '<div class="am-panel">' +
+        '<button class="am-close" type="button" aria-label="Жабу">×</button>' +
+        '<div class="sm-head">' +
+          '<img class="sm-avatar" alt="">' +
+          '<div><span class="am-kicker"></span><h3></h3><p class="am-sub">Ұраны: «<span data-field="motto"></span>»</p></div>' +
+        '</div>' +
+        '<div class="am-grid">' +
+          '<div class="am-item"><span>Рөлі</span><strong data-field="role"></strong></div>' +
+          '<div class="am-item"><span>Күшті жақтары</span><strong data-field="traits"></strong></div>' +
+          '<div class="am-item"><span>Қызығушылығы</span><strong data-field="hobby"></strong></div>' +
+          '<div class="am-item"><span>Сынып</span><strong data-field="class"></strong></div>' +
+        '</div>' +
+        '<p class="am-text"></p>' +
+      '</div>';
+    doc.body.appendChild(box);
+
+    var panel = qs('.am-panel', box);
+    var closeBtn = qs('.am-close', box);
+    var avatar = qs('.sm-avatar', box);
+    var kicker = qs('.am-kicker', box);
+    var heading = qs('h3', panel);
+    var text = qs('.am-text', panel);
+    var fields = {};
+    each(qsa('[data-field]', panel), function (el) { fields[el.getAttribute('data-field')] = el; });
+    var lastFocus = null;
+    var byName = {};
+    STUDENT_PROFILES.forEach(function (profile) { byName[profile.name] = profile; });
+    function fill(profile, index) {
+      avatar.src = studentAvatar(profile.name, index);
+      avatar.alt = profile.name + ' суреті';
+      kicker.textContent = profile.role;
+      heading.textContent = profile.name;
+      fields.motto.textContent = profile.motto;
+      text.textContent = profile.bio;
+      fields.role.textContent = profile.role;
+      fields.traits.textContent = profile.traits;
+      fields.hobby.textContent = profile.hobby;
+      fields['class'].textContent = '9Е';
+    }
+
+    function open(profile, index) {
+      lastFocus = doc.activeElement;
+      fill(profile, index);
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      doc.body.classList.add('modal-open');
+      if (lenis) lenis.stop();
+      window.setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 80);
+    }
+    function close() {
+      if (!box.classList.contains('is-open')) return;
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      doc.body.classList.remove('modal-open');
+      if (lenis) lenis.start();
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    rows.forEach(function (row, index) {
+      var nameCell = row.cells[1];
+      var roleCell = row.cells[2];
+      var name = nameCell.textContent.trim();
+      var profile = STUDENT_PROFILES[index] || byName[name];
+      if (!profile) return;
+      name = profile.name;
+      nameCell.textContent = '';
+      var wrap = doc.createElement('div');
+      wrap.className = 'student-name';
+      var img = doc.createElement('img');
+      img.className = 'student-avatar';
+      img.src = studentAvatar(name, index);
+      img.alt = '';
+      img.width = 38;
+      img.height = 38;
+      var label = doc.createElement('span');
+      label.textContent = name;
+      wrap.appendChild(img);
+      wrap.appendChild(label);
+      nameCell.appendChild(wrap);
+      if (roleCell) roleCell.textContent = profile.role;
+      row.classList.add('is-student');
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
+      row.setAttribute('aria-label', name + ' — мінездемені ашу');
+      on(row, 'click', function () { open(profile, index); });
+      on(row, 'keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        open(profile, index);
+      });
+    });
+
+    on(closeBtn, 'click', close);
+    on(qs('.am-backdrop', box), 'click', close);
+    on(doc, 'keydown', function (event) { if (event.key === 'Escape') close(); });
   }
 
   /* ============================================================
@@ -1682,6 +1860,7 @@
     initAchievementModal();
     initLightbox();
     initStudentSearch();
+    initStudentProfiles();
     initNewsFilter();
     initSchedule();
     initPointerFx();
